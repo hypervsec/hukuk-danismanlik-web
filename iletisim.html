@@ -110,14 +110,10 @@
         <div class="form-header">
           <h3>Hukuki Destek Talebi</h3>
 
-          <p>Formu doldurarak görüşme talebinizi iletebilirsiniz.</p>
+          <p>Formu doldurun, mesajınız WhatsApp üzerinden hazır olarak açılsın.</p>
         </div>
 
-        <form
-          class="contact-form"
-          action="https://formspree.io/f/FORM_ID"
-          method="POST"
-        >
+        <form class="contact-form" id="wa-form" novalidate>
           <div class="form-row">
             <div class="form-group">
               <label> Ad Soyad </label>
@@ -142,7 +138,7 @@
             <label> Hukuki Alan </label>
 
             <select name="subject">
-              <option>Konu Seçiniz</option>
+              <option value="">Konu Seçiniz</option>
 
               <option>Aile Hukuku</option>
 
@@ -175,7 +171,7 @@
             </span>
           </label>
 
-          <button type="submit" class="btn">GÖNDER</button>
+          <button type="submit" class="btn"><i class="fa-brands fa-whatsapp"></i> WHATSAPP İLE İLET</button>
         </form>
       </div>
     </section>
@@ -203,5 +199,17 @@
     </a>
 
     <script src="assets/js/main.js"></script>
+    <script>
+      document.getElementById("wa-form").addEventListener("submit", function (e) {
+        e.preventDefault();
+        if (!this.reportValidity()) return;
+        var f = this.elements;
+        var lines = ["Merhaba, web sitesi üzerinden ulaşıyorum.", "", "Ad Soyad: " + f.name.value.trim(), "Telefon: " + f.phone.value.trim()];
+        if (f.email.value.trim()) lines.push("E-posta: " + f.email.value.trim());
+        if (f.subject.value) lines.push("Hukuki Alan: " + f.subject.value);
+        lines.push("", "Mesaj:", f.message.value.trim());
+        window.open("https://wa.me/905412483851?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+      });
+    </script>
   </body>
 </html>

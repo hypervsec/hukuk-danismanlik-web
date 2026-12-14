@@ -98,38 +98,6 @@ function initHeroSlider() {
   }, 5000);
 }
 
-// FORM
-
-document.addEventListener("submit", function (event) {
-  const form = event.target;
-
-  if (!form.classList.contains("contact-form")) return;
-
-  event.preventDefault();
-
-  const button = form.querySelector("button");
-
-  if (!button) return;
-
-  const oldText = button.innerHTML;
-
-  button.disabled = true;
-
-  button.innerHTML = "GÖNDERİLİYOR...";
-
-  setTimeout(function () {
-    button.innerHTML = "MESAJ GÖNDERİLDİ ✓";
-
-    form.reset();
-
-    setTimeout(function () {
-      button.innerHTML = oldText;
-
-      button.disabled = false;
-    }, 2000);
-  }, 1200);
-});
-
 // HOVER EFFECT
 
 document.addEventListener("mouseover", function (event) {
