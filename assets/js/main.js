@@ -1,36 +1,9 @@
+// Header ve footer HTML'e doğrudan yazılıdır (bkz. tools/inline-components.py).
 document.addEventListener("DOMContentLoaded", function () {
-  loadComponent("header", "components/header.html");
-  loadComponent("footer", "components/footer.html");
+  initHeader();
 
   initHeroSlider();
 });
-
-function loadComponent(id, file) {
-  const element = document.getElementById(id);
-
-  if (!element) return;
-
-  fetch(file)
-    .then((response) => {
-      if (!response.ok) {
-        throw new Error(file + " yüklenemedi");
-      }
-
-      return response.text();
-    })
-
-    .then((data) => {
-      element.innerHTML = data;
-
-      if (id === "header") {
-        initHeader();
-      }
-    })
-
-    .catch((error) => {
-      console.error("Component hatası:", error);
-    });
-}
 
 function initHeader() {
   const header = document.querySelector(".header");

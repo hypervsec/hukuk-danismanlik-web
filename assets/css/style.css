@@ -787,7 +787,8 @@ img {
   text-align: center;
 }
 
-.page-hero h1 {
+.page-hero h1,
+.page-hero .page-hero-title {
   font-family: "Cormorant Garamond", serif;
 
   font-size: 72px;
@@ -954,7 +955,8 @@ img {
     grid-template-columns: 1fr;
   }
 
-  .page-hero h1 {
+  .page-hero h1,
+.page-hero .page-hero-title {
     font-size: 60px;
   }
 }
